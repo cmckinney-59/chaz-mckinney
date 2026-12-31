@@ -16,6 +16,72 @@
   line-height: 1.55;
 }
 
+.reading-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.reading-stats-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.reading-stats-number {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.reading-stats-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reading-stats-year {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+
+.reading-stats-year-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.reading-stats-year-count {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
 .reading-filters {
   display: flex;
   flex-direction: column;
@@ -123,10 +189,15 @@
   color: var(--accent-hover);
 }
 
-.reading-empty {
+.reading-empty,
+.reading-status {
   margin: 0;
   color: var(--text-secondary);
   font-size: 1.02rem;
+}
+
+.reading-status--error {
+  color: var(--copper);
 }
 
 .reading-grid {
@@ -221,12 +292,6 @@
   color: var(--text-secondary);
 }
 
-.reading-genre {
-  margin: 0.1rem 0 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
 .reading-year {
   margin: 0.15rem 0 0;
   font-family: var(--font-display);
@@ -237,10 +302,31 @@
   color: var(--copper);
 }
 
-.reading-notes {
-  margin: 0.35rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
+.reading-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+.reading-progress-bar {
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+}
+
+.reading-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.reading-progress-label {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
