@@ -7,6 +7,8 @@ import {
   getBookYears,
   getFinishedBookCount,
   getFinishedBooksByYear,
+  getPagesReadCount,
+  getReadingBookCount,
   isBookFinished,
   type Book,
 } from "../../data/reading";
@@ -16,6 +18,12 @@ type YearFilter = "all" | number;
 type StatusFilter = "all" | "finished" | "reading";
 type AuthorFilter = "all" | string;
 type LoadState = "loading" | "ready" | "error";
+type ReadingTab = "books" | "stats";
+
+const READING_TABS: Array<{ id: ReadingTab; label: string }> = [
+  { id: "books", label: "Books" },
+  { id: "stats", label: "Stats" },
+];
 
 const COVER_LOOKUP_CONCURRENCY = 4;
 
@@ -27,6 +35,7 @@ export default function ReadingPage() {
   const [year, setYear] = useState<YearFilter>(currentYear);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [author, setAuthor] = useState<AuthorFilter>("all");
+  const [tab, setTab] = useState<ReadingTab>("books");
 
   useEffect(() => {
     let cancelled = false;
@@ -96,6 +105,14 @@ export default function ReadingPage() {
     () => getFinishedBooksByYear(allBooks),
     [allBooks],
   );
+  const pagesReadTotal = useMemo(
+    () => getPagesReadCount(allBooks),
+    [allBooks],
+  );
+  const readingTotal = useMemo(
+    () => getReadingBookCount(allBooks),
+    [allBooks],
+  );
 
   const scopedBooks = useMemo(() => {
     return allBooks.filter((book) => {
@@ -133,9 +150,44 @@ export default function ReadingPage() {
       <header className="reading-header">
         <PageTitle title="Reading" />
         <p className="reading-lead">
-          From my reading log — filter by year, status, or author.
+          {tab === "stats"
+            ? "Totals and yearly trends from my reading log."
+            : "From my reading log — filter by year, status, or author."}
         </p>
       </header>
+
+      {loadState === "ready" && (
+        <div
+          className="reading-tabs"
+          role="tablist"
+          aria-label="Reading views"
+        >
+          {READING_TABS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`reading-tab-${id}`}
+              className={`reading-tab${tab === id ? " is-active" : ""}`}
+              aria-selected={tab === id}
+              aria-controls={`reading-panel-${id}`}
+              tabIndex={tab === id ? 0 : -1}
+              onClick={() => setTab(id)}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+                  return;
+                }
+                event.preventDefault();
+                const nextTab = tab === "books" ? "stats" : "books";
+                setTab(nextTab);
+                document.getElementById(`reading-tab-${nextTab}`)?.focus();
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {loadState === "loading" && (
         <p className="reading-status">Loading books from the reading log…</p>
@@ -147,23 +199,48 @@ export default function ReadingPage() {
         </p>
       )}
 
-      {loadState === "ready" && (
-        <>
-          <section className="reading-stats" aria-label="Books finished">
-            <p className="reading-stats-total">
+      {loadState === "ready" && tab === "stats" && (
+        <section
+          className="reading-stats"
+          role="tabpanel"
+          id="reading-panel-stats"
+          aria-labelledby="reading-tab-stats"
+        >
+          <ul className="reading-stats-kpis">
+            <li className="reading-stats-kpi">
               <span className="reading-stats-number">{finishedTotal}</span>
-              {finishedTotal === 1 ? "book read" : "books read"}
-            </p>
-            <ul className="reading-stats-years">
-              {finishedByYear.map(({ year: finishedYear, count }) => (
-                <li key={finishedYear} className="reading-stats-year">
-                  <span className="reading-stats-year-label">{finishedYear}</span>
-                  <span className="reading-stats-year-count">{count}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+              <span className="reading-stats-kpi-label">
+                {finishedTotal === 1 ? "book read" : "books read"}
+              </span>
+            </li>
+            <li className="reading-stats-kpi">
+              <span className="reading-stats-number">
+                {formatPageCount(pagesReadTotal)}
+              </span>
+              <span className="reading-stats-kpi-label">
+                {pagesReadTotal === 1 ? "page read" : "pages read"}
+              </span>
+            </li>
+            <li className="reading-stats-kpi">
+              <span className="reading-stats-number">{readingTotal}</span>
+              <span className="reading-stats-kpi-label">
+                {readingTotal === 1
+                  ? "book in progress"
+                  : "books in progress"}
+              </span>
+            </li>
+          </ul>
 
+          <YearBarChart title="Books read by year" rows={finishedByYear} />
+        </section>
+      )}
+
+      {loadState === "ready" && tab === "books" && (
+        <div
+          role="tabpanel"
+          id="reading-panel-books"
+          aria-labelledby="reading-tab-books"
+        >
           <div className="reading-filters">
             <div className="reading-filter-group" role="group" aria-label="Year">
               <p className="reading-filter-label">Year</p>
@@ -321,9 +398,41 @@ export default function ReadingPage() {
               })}
             </ul>
           )}
-        </>
+        </div>
       )}
     </article>
+  );
+}
+
+function YearBarChart({
+  title,
+  rows,
+}: {
+  title: string;
+  rows: Array<{ year: number; count: number }>;
+}) {
+  const max = Math.max(...rows.map((row) => row.count), 1);
+
+  return (
+    <section className="reading-chart" aria-label={title}>
+      <h2 className="reading-chart-title">{title}</h2>
+      <ul className="reading-chart-rows">
+        {rows.map((row) => {
+          const width = `${(row.count / max) * 100}%`;
+          return (
+            <li key={row.year} className="reading-chart-row">
+              <span className="reading-chart-year">{row.year}</span>
+              <span className="reading-chart-track" aria-hidden="true">
+                <span className="reading-chart-bar" style={{ width }} />
+              </span>
+              <span className="reading-chart-value">
+                {formatPageCount(row.count)}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

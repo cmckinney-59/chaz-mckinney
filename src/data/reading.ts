@@ -44,10 +44,22 @@ export function getFinishedBookCount(books: Book[]): number {
 export function getFinishedBooksByYear(
   books: Book[],
 ): Array<{ year: number; count: number }> {
-  return getBookYears(books).map((year) => ({
+  return getChartYears(books).map((year) => ({
     year,
     count: getFinishedBookCount(books.filter((book) => book.yearRead === year)),
   }));
+}
+
+export function getReadingBookCount(books: Book[]): number {
+  return books.filter((book) => !isBookFinished(book)).length;
+}
+
+export function getPagesReadCount(books: Book[]): number {
+  return books.reduce((total, book) => total + (book.pagesFinished ?? 0), 0);
+}
+
+function getChartYears(books: Book[]): number[] {
+  return [...new Set(books.map((book) => book.yearRead))].sort((a, b) => a - b);
 }
 
 export function getBookAuthors(books: Book[]): string[] {
