@@ -59,8 +59,8 @@ export default function AboutPage() {
           <h3 className="about-subtitle">Selected work</h3>
           <p>
             See case studies on the{" "}
-            <a className="link" href="#/work">
-              Work
+            <a className="link" href="#/apps">
+              Apps
             </a>{" "}
             page — including how Baybayin and{" "}
             <em>Ang Aklat Ni Mormon</em> led to ScriptWorks.

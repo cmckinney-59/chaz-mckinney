@@ -8,5 +8,5 @@ Standard scripts are in `package.json` (`dev`, `build`, `lint`, `preview`, `depl
 
 Non-obvious caveats:
 - The Vite dev server uses `base: "/chaz-mckinney"` in `vite.config.ts`. Open `http://localhost:5173/chaz-mckinney/`, not the bare root.
-- Routing uses hash routes, e.g. `http://localhost:5173/chaz-mckinney/#/projects`.
+- Routing uses hash routes, e.g. `http://localhost:5173/chaz-mckinney/#/apps`.
 - There is no test runner configured.

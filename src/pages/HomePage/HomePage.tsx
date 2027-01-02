@@ -40,8 +40,8 @@ export default function HomePage() {
             >
               Featured work
             </button>
-            <Link to="/work" className="home-cta-secondary">
-              All work
+            <Link to="/apps" className="home-cta-secondary">
+              All apps
             </Link>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function HomePage() {
             {featured.map((project) => (
               <li key={project.id} className="home-featured-item">
                 <Link
-                  to={`/work/${project.id}`}
+                  to={`/apps/${project.id}`}
                   className="home-featured-link"
                 >
                   <img
@@ -98,8 +98,8 @@ export default function HomePage() {
           </ul>
 
           <div className="home-featured-footer">
-            <Link to="/work" className="home-featured-all">
-              Browse all work
+            <Link to="/apps" className="home-featured-all">
+              Browse all apps
             </Link>
           </div>
         </div>

@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173/chaz-mckinney/` (hash routes, e.g. `#/projects`).
+Open `http://localhost:5173/chaz-mckinney/` (hash routes, e.g. `#/apps`).
 
 ## Build & deploy
 

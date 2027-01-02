@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaExternalLinkAlt } from "react-icons/fa";
 import PageTitle from "../../components/PageTitle/PageTitle";
 import {
   CATEGORY_LABEL,
@@ -36,14 +37,14 @@ export default function ProjectsPage() {
   return (
     <div className="projects-page">
       <header className="projects-header">
-        <PageTitle title="Work" />
+        <PageTitle title="Apps" />
         <p className="projects-lead">
           Case studies of apps and tools I&apos;ve shipped — transliterators,
           household utilities, and family software.
         </p>
       </header>
 
-      <div className="projects-filters" role="group" aria-label="Filter work">
+      <div className="projects-filters" role="group" aria-label="Filter apps">
         {FILTERS.map(({ key, label }) => (
           <button
             key={key}
@@ -69,7 +70,7 @@ export default function ProjectsPage() {
             style={{ animationDelay: `${0.08 * index}s` }}
           >
             <Link
-              to={`/work/${project.id}`}
+              to={`/apps/${project.id}`}
               className="project-preview-link"
               aria-label={`View ${project.name} case study`}
             >
@@ -90,7 +91,7 @@ export default function ProjectsPage() {
                   {CATEGORY_LABEL[project.category]}
                 </span>
                 <h2 className="project-name">
-                  <Link to={`/work/${project.id}`}>{project.name}</Link>
+                  <Link to={`/apps/${project.id}`}>{project.name}</Link>
                 </h2>
                 <p className="project-tagline">{project.tagline}</p>
                 <p className="project-description">{project.description}</p>
@@ -101,8 +102,9 @@ export default function ProjectsPage() {
                 </ul>
               </div>
               <div className="project-actions">
-                <Link to={`/work/${project.id}`} className="project-action">
-                  View case study
+                <Link to={`/apps/${project.id}`} className="project-action">
+                  <FaExternalLinkAlt aria-hidden />
+                  Open app
                 </Link>
               </div>
             </div>

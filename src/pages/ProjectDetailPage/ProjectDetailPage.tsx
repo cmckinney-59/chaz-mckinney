@@ -26,9 +26,9 @@ export default function ProjectDetailPage() {
         <p className="project-detail-lead">
           That case study isn&apos;t here. Browse the full list instead.
         </p>
-        <Link to="/work" className="project-detail-back">
+        <Link to="/apps" className="project-detail-back">
           <AiOutlineArrowLeft aria-hidden />
-          Back to work
+          Back to apps
         </Link>
       </article>
     );
@@ -36,9 +36,9 @@ export default function ProjectDetailPage() {
 
   return (
     <article className="project-detail">
-      <Link to="/work" className="project-detail-back">
+      <Link to="/apps" className="project-detail-back">
         <AiOutlineArrowLeft aria-hidden />
-        Back to work
+        Back to apps
       </Link>
 
       <header className="project-detail-header">

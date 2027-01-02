@@ -213,6 +213,7 @@
 
 .project-action:hover {
   background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 @keyframes project-rise {

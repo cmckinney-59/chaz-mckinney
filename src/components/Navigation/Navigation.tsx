@@ -3,13 +3,14 @@ import { Link, useLocation } from "react-router-dom";
 import {
   AiOutlineHome,
   AiOutlineInfoCircle,
-  AiOutlineProject,
+  AiOutlineCode,
+  AiOutlineTranslation,
   AiOutlineBook,
   AiOutlineShopping,
   AiOutlineMail,
   AiFillHome,
   AiFillInfoCircle,
-  AiFillProject,
+  AiFillCode,
   AiFillBook,
   AiFillShopping,
   AiFillMail,
@@ -28,22 +29,28 @@ const links = [
     filled: AiFillHome,
   },
   {
-    path: "/work",
-    label: "Work",
-    outline: AiOutlineProject,
-    filled: AiFillProject,
+    path: "/apps",
+    label: "Apps",
+    outline: AiOutlineCode,
+    filled: AiFillCode,
   },
   {
-    path: "/reading",
-    label: "Reading",
-    outline: AiOutlineBook,
-    filled: AiFillBook,
+    path: "/transliterations",
+    label: "Transliterations",
+    outline: AiOutlineTranslation,
+    filled: AiOutlineTranslation,
   },
   {
     path: "/shop",
     label: "Shop",
     outline: AiOutlineShopping,
     filled: AiFillShopping,
+  },
+  {
+    path: "/reading",
+    label: "Reading",
+    outline: AiOutlineBook,
+    filled: AiFillBook,
   },
   {
     path: "/about",
@@ -69,8 +76,8 @@ export default function Navigation({
     if (path === "/home") {
       return location.pathname === "/" || location.pathname === "/home";
     }
-    if (path === "/work") {
-      return location.pathname.startsWith("/work");
+    if (path === "/apps") {
+      return location.pathname.startsWith("/apps");
     }
     return location.pathname === path;
   };
