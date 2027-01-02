@@ -339,7 +339,7 @@
   background:
     linear-gradient(
       160deg,
-      rgba(47, 93, 74, 0.35),
+      var(--accent-soft),
       rgba(196, 92, 38, 0.28)
     ),
     var(--bg-secondary);
